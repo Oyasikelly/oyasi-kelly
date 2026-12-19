@@ -12,11 +12,11 @@ export default function Stats() {
 	return (
 		<section className="pt-4 pb-12 xl:pt-0 xl:pb-0">
 			<div className="container mx-auto">
-				<div className="grid grid-cols-2  xl:flex xxl:flex-wrap  gap-6 max-w-[80vw] mx-auto xl:max-w-none">
+				<div className="grid grid-cols-2 xl:flex gap-x-6 gap-y-10 max-w-[90vw] mx-auto xl:max-w-none">
 					{stats.map((Item, index) => (
 						<div
 							key={index}
-							className="flex-1 flex gap-4 items-center justify-center xl:justify-start">
+							className="flex-1 flex flex-col xl:flex-row gap-2 xl:gap-4 items-center justify-start text-center xl:text-left">
 							<CountUp
 								end={Item.num}
 								suffix={Item.suffix}
@@ -28,8 +28,8 @@ export default function Stats() {
 							/>
 							<p
 								className={`${
-									Item.text.length < 15 ? "max-w-[100px]" : "max-w-[150px]"
-								} leading-snug text-white/80`}>
+									Item.text.length < 15 ? "xl:max-w-[100px]" : "xl:max-w-[150px]"
+								} text-sm xl:text-base leading-snug text-white/80`}>
 								{Item.text}
 							</p>
 						</div>
