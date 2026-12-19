@@ -18,7 +18,7 @@ const info = [
 	{
 		icon: <FaPhoneAlt />,
 		title: "Phone",
-		description: "(+234) 906 8318 254",
+		description: "(+234) 906 831 8254",
 	},
 	{
 		icon: <FaEnvelope />,
