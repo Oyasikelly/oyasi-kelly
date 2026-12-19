@@ -7,6 +7,8 @@
    The active theme is set as data-theme on <html> (see components/ThemeSwitcher.jsx). */
 :root,
 [data-theme="emerald"] {
+  color-scheme: dark;
+  --fg: 255 255 255;
   --primary: 28 28 34;
   --surface: 39 39 44;
   --surface-2: 35 35 41;
@@ -40,6 +42,25 @@
   --surface-2: 32 29 23;
   --accent: 251 191 36;
   --accent-hover: 245 158 11;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --fg: 24 24 27;
+  --primary: 247 246 242;
+  --surface: 234 232 226;
+  --surface-2: 255 255 255;
+  --accent: 15 118 110;
+  --accent-hover: 17 94 89;
+}
+/* The photo has a black background that "lighten" blends away on dark themes.
+   On the light theme it sits in a dark circle inside the animated ring instead. */
+[data-theme="light"] .hero-photo {
+  mix-blend-mode: normal;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: #0d0d0f;
+  box-shadow: 0 30px 60px -20px rgb(15 118 110 / 0.45);
 }
 
 html {
@@ -79,7 +100,7 @@ body {
   }
 
   .text-outline {
-    -webkit-text-stroke: 1px #ffffff;
+    -webkit-text-stroke: 1px rgb(var(--fg));
   }
   .text-outline-hover {
     -webkit-text-stroke: 1px rgb(var(--accent));
@@ -94,4 +115,9 @@ body::-webkit-scrollbar {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Lighter shadow for the stacking project cards on the light theme */
+[data-theme="light"] .stack-card {
+  box-shadow: 0 -16px 40px -20px rgb(0 0 0 / 0.18);
 }

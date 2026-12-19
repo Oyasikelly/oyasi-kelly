@@ -18,7 +18,7 @@ export default function Photo() {
 						opacity: 1,
 						transition: { delay: 2.4, duration: 0.4, ease: "easeInOut" },
 					}}
-					className="w-[298px] h-[298px] xl:w-[498px] xl:h-[498px] mix-blend-lighten absolute -top-7 right-4 xl:right-0 xl:left-0">
+					className="hero-photo w-[298px] h-[298px] xl:w-[498px] xl:h-[498px] mix-blend-lighten absolute -top-7 right-4 xl:right-0 xl:left-0">
 					<Image
 						src="/images/Oyasikelly.png"
 						priority

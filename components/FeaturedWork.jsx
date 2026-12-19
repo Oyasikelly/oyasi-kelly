@@ -29,7 +29,7 @@ function StackCard({ project, index, total, progress }) {
 			style={{ top: `calc(12vh + ${index * 22}px)` }}>
 			<motion.article
 				style={{ scale, transformOrigin: "top center" }}
-				className="group relative w-full h-[min(78vh,620px)] xl:h-[min(72vh,560px)] mb-[8vh] grid grid-rows-[42%_1fr] md:grid-rows-1 md:grid-cols-[1.15fr_1fr] rounded-3xl border border-white/10 bg-surface-2 overflow-hidden shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.6)]">
+				className="stack-card group relative w-full h-[min(78vh,620px)] xl:h-[min(72vh,560px)] mb-[8vh] grid grid-rows-[42%_1fr] md:grid-rows-1 md:grid-cols-[1.15fr_1fr] rounded-3xl border border-white/10 bg-surface-2 overflow-hidden shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.6)]">
 				{/* screenshot */}
 				<div className="relative overflow-hidden">
 					<Image

@@ -20,6 +20,9 @@ export default {
       colors: {
         // Theme colours come from CSS variables set per theme in app/globals.css
         primary: "rgb(var(--primary) / <alpha-value>)",
+        // "white" is the foreground colour: white in dark themes, near-black in the light theme,
+        // so every text-white / border-white/10 class flips automatically
+        white: "rgb(var(--fg) / <alpha-value>)",
         accent: {
           DEFAULT: "rgb(var(--accent) / <alpha-value>)",
           hover: "rgb(var(--accent-hover) / <alpha-value>)",
