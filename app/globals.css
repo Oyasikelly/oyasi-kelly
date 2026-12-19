@@ -2,6 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------- Colour themes ----------
+   Values are space-separated RGB so Tailwind opacity modifiers work (bg-accent/20).
+   The active theme is set as data-theme on <html> (see components/ThemeSwitcher.jsx). */
+:root,
+[data-theme="emerald"] {
+  --primary: 28 28 34;
+  --surface: 39 39 44;
+  --surface-2: 35 35 41;
+  --accent: 0 255 153;
+  --accent-hover: 0 225 135;
+}
+[data-theme="ocean"] {
+  --primary: 11 18 32;
+  --surface: 22 32 50;
+  --surface-2: 18 27 43;
+  --accent: 56 189 248;
+  --accent-hover: 14 165 233;
+}
+[data-theme="sunset"] {
+  --primary: 26 18 20;
+  --surface: 43 30 33;
+  --surface-2: 36 25 28;
+  --accent: 255 122 89;
+  --accent-hover: 245 98 62;
+}
+[data-theme="violet"] {
+  --primary: 20 17 32;
+  --surface: 34 29 51;
+  --surface-2: 28 24 43;
+  --accent: 167 139 250;
+  --accent-hover: 139 92 246;
+}
+[data-theme="gold"] {
+  --primary: 22 20 15;
+  --surface: 38 35 27;
+  --surface-2: 32 29 23;
+  --accent: 251 191 36;
+  --accent-hover: 245 158 11;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  transition: background-color 0.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
+
 @layer base {
   body {
     @apply font-primary bg-primary text-white leading-loose;
@@ -20,9 +76,16 @@
     -webkit-text-stroke: 1px #ffffff;
   }
   .text-outline-hover {
-    -webkit-text-stroke: 1px #00ff99;
+    -webkit-text-stroke: 1px rgb(var(--accent));
   }
 }
 body::-webkit-scrollbar {
   display: none;
+}
+
+/* Theme switch circular reveal (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

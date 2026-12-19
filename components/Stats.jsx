@@ -21,8 +21,9 @@ export default function Stats() {
 								end={Item.num}
 								suffix={Item.suffix}
 								separator=","
-								duration={5}
-								delay={2}
+								duration={2.5}
+								enableScrollSpy
+								scrollSpyOnce
 								className="text-4xl xl:text-6xl font-extrabold"
 							/>
 							<p
