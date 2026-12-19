@@ -9,17 +9,21 @@ export default function WorkSliderBtns({
   const swiper = useSwiper();
   return (
     <div className={containerStyles}>
-      <button className={btnStyles}>
-        <PiCaretLeftBold
-          className={iconStyles}
-          onClick={() => swiper.slidePrev()}
-        />
+      <button
+        type="button"
+        aria-label="Previous project"
+        className={btnStyles}
+        onClick={() => swiper.slidePrev()}
+      >
+        <PiCaretLeftBold className={iconStyles} />
       </button>
-      <button className={btnStyles}>
-        <PiCaretRightBold
-          className={iconStyles}
-          onClick={() => swiper.slideNext()}
-        />
+      <button
+        type="button"
+        aria-label="Next project"
+        className={btnStyles}
+        onClick={() => swiper.slideNext()}
+      >
+        <PiCaretRightBold className={iconStyles} />
       </button>
     </div>
   );

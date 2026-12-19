@@ -2,15 +2,15 @@
 import CountUp from "react-countup";
 
 const stats = [
-	{ num: 4, text: "Years of experience" },
-	{ num: 66, text: "Projects completed" },
-	{ num: 9, text: "Technologies mastered" },
-	{ num: 410, text: "Code commits" },
+	{ num: 4, suffix: "+", text: "Years of experience" },
+	{ num: 90, suffix: "+", text: "Projects built" },
+	{ num: 14, suffix: "", text: "Technologies mastered" },
+	{ num: 1300, suffix: "+", text: "GitHub contributions" },
 ];
 
-export default function () {
+export default function Stats() {
 	return (
-		<section className="pt-4 pb-12 xl:pt-0 xl:pxb-0">
+		<section className="pt-4 pb-12 xl:pt-0 xl:pb-0">
 			<div className="container mx-auto">
 				<div className="grid grid-cols-2  xl:flex xxl:flex-wrap  gap-6 max-w-[80vw] mx-auto xl:max-w-none">
 					{stats.map((Item, index) => (
@@ -19,6 +19,8 @@ export default function () {
 							className="flex-1 flex gap-4 items-center justify-center xl:justify-start">
 							<CountUp
 								end={Item.num}
+								suffix={Item.suffix}
+								separator=","
 								duration={5}
 								delay={2}
 								className="text-4xl xl:text-6xl font-extrabold"

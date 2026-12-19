@@ -15,7 +15,7 @@ const services = [
 	},
 	{
 		num: "03",
-		title: "Logo Deisgn",
+		title: "Logo Design",
 		description:
 			"Your brand's identity deserves a memorable mark. We create visually striking logos that embody your essence and leave a lasting impression.",
 		href: "/contact",

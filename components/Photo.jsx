@@ -34,7 +34,7 @@ export default function Photo() {
 					className="pl-7 pb-[0.5rem] xl:pl-0 xl:pb-0 w-[300px] xl:w-[586px] h-[300px] xl:h-[589px]"
 					fill="transparent" // sizes="auto"
 					viewBox="0 0 586 586"
-					xmlns="http://www.w3.or/2000/svg">
+					xmlns="http://www.w3.org/2000/svg">
 					<motion.circle
 						cx="253"
 						cy="253"

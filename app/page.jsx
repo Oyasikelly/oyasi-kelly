@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { FiDownload } from "react-icons/fi";
-import Link from "next/link";
 // Components
 import Socials from "@/components/Socials";
 import Photo from "@/components/Photo";
@@ -17,24 +16,25 @@ export default function Home() {
 					<div className="flex flex-col text-center xl:text-left order-2 xl:order-none">
 						<span className="text-md xl:text-xl">Software Developer</span>
 						<h1 className="h2 xl:h1">
-							Hello I'm <br /> <span className="text-accent">Oyasi Kelly</span>
+							Hello I&apos;m <br /> <span className="text-accent">Oyasi Kelly</span>
 						</h1>
 						<p className="self-center xl:self-start max-w-[80%] mb-9 text-white/80">
-							I excel at crafting digital experiencs and I am proficient in
+							I excel at crafting digital experiences and I am proficient in
 							various programming languages and technologies
 						</p>
 						{/* btn and socials */}
 						<div className="flex flex-col xl:flex-row items-center gap-8">
 							<Button
+								asChild
 								variant="outline"
 								size="md"
 								className="uppercase flex items-center gap-2">
-								<Link
+								<a
 									href="/oyasi_kelly_CV.pdf"
-									download="">
+									download="Oyasi_Kelly_CV.pdf">
 									<span>Download CV</span>
-								</Link>
-								<FiDownload className="text-xl" />
+									<FiDownload className="text-xl" />
+								</a>
 							</Button>
 							<div className="mb-8 xl:mb-0 flex flex-col justify-center items-center">
 								<Socials

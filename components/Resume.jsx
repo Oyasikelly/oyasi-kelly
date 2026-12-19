@@ -15,6 +15,8 @@ import {
 	SiShopify,
 	SiPostgresql,
 	SiPrisma,
+	SiTypescript,
+	SiElectron,
 } from "react-icons/si";
 
 // About data
@@ -22,27 +24,23 @@ import {
 const about = {
 	title: "About me",
 	description:
-		"I am a web developer and Electrical Engineering student at the Federal University of Petroleum Resources Effurun. Passionate about innovation and problem-solving, I combine technical skills with creativity to build digital solutions that exceed expectations. My work merges engineering precision with web development potential, turning ideas into impactful realities.",
+		"I'm a full-stack developer and a First Class graduate in Electrical and Electronic Engineering from the Federal University of Petroleum Resources, Effurun (FUPRE). I build production web, mobile and desktop apps for students, nonprofits and businesses, and I bring an engineer's approach to every product: understand the problem, design carefully, and ship something reliable.",
 	info: [
 		{
 			fieldName: "Name",
 			fieldValue: "Oyasi Kelly",
 		},
 		{
+			fieldName: "Degree",
+			fieldValue: "BEng (First Class)",
+		},
+		{
 			fieldName: "Phone",
-			fieldValue: "(+234) 906 831 8254, 708 570 4771",
+			fieldValue: "(+234) 906 831 8254",
 		},
 		{
 			fieldName: "Experience",
-			fieldValue: "3+ Years",
-		},
-		{
-			fieldName: "Skype",
-			fieldValue: "Kelly.01",
-		},
-		{
-			fieldName: "Nationality",
-			fieldValue: "Nigerian",
+			fieldValue: "4+ Years",
 		},
 		{
 			fieldName: "Email",
@@ -53,8 +51,8 @@ const about = {
 			fieldValue: "Available",
 		},
 		{
-			fieldName: "Language",
-			fieldValue: "English",
+			fieldName: "Languages",
+			fieldValue: "English, Urhobo",
 		},
 	],
 };
@@ -62,49 +60,47 @@ const about = {
 // Experience data
 
 const experience = {
-	icon: "/images/resume/badge.svg",
+	icon: "/images/resume/Badge.svg",
 	title: "My experience",
 	description:
-		"As a web developer, I craft immersive digital experiences, blending creativity and precision to build seamless, user-centric solutions that redefine possibilities and inspire innovation.",
+		"From client websites to a multi-platform study app used by university students, I take products from idea to production.",
 	items: [
 		{
-			company: "Self-Initiated Projects",
-			position: "Full Stack Developer",
-			duration: "2024 - Present",
+			company: "StudMac",
+			position: "Lead Developer",
+			duration: "2026 - Present",
 			role: [
-				"Developed a quiz application with advanced UI features and authentication.",
-				"Designed Geo-Country and ShortLink projects using APIs like RapidAPI and Google Maps.",
-				"Began exploring blockchain technology and dApp development using Solidity.",
+				"Built StudMac, a study platform for FUPRE students with past questions, notes, AI practice quizzes and a CGPA tracker.",
+				"Shipped it on web, Android and Windows (Electron), launching publicly in November 2026.",
+				"Grew the library to 1,100+ study materials across 29 departments.",
 			],
 		},
 		{
-			company: "Freelance",
-			position: "Full Stack Developer",
-			duration: "2023 - 2024",
+			company: "Freelance · Kelscode Agency",
+			position: "Full-Stack Developer",
+			duration: "2022 - Present",
 			role: [
-				"Built full-stack applications with Node.js, Express, and MongoDB.",
-				"Created authentication systems using JWT and improved project efficiency with Redux.",
-				"Developed an e-commerce app with payment gateway integration.",
+				"Delivered client sites and apps including KUPEXSA-USA, Sceptic Barons, Spy-West Coop, SunSchool Quiz, Prosmith and Boca Ltd.",
+				"Built a cooperative management system with member and admin portals, delivered as web and desktop apps.",
+				"Gather requirements with clients and ship tailored solutions with Next.js, TypeScript and Supabase.",
 			],
 		},
 		{
-			company: "Tech Solutions Inc.",
-			position: "Frontend Developer",
-			duration: "2022 - 2023",
+			company: "HNG Internship (HNG12)",
+			position: "Frontend Developer Intern",
+			duration: "2025",
 			role: [
-				"Developed interactive web applications using React.js.",
-				"Integrated REST APIs into projects like weather apps and to-do lists.",
-				"Designed and deployed mobile-friendly user interfaces using Tailwind CSS and Bootstrap.",
+				"Built and shipped projects to tight deadlines in a remote, fast-paced internship.",
+				"Created a conference ticket generator with form validation and image upload.",
 			],
 		},
 		{
-			company: "Freelance",
-			position: "Junior Frontend Developer",
-			duration: "2022",
+			company: "Independent",
+			position: "Researcher (Analog Circuits)",
+			duration: "2022 - 2026",
 			role: [
-				"Built foundational skills in HTML, CSS, and JavaScript.",
-				"Created responsive personal portfolio and static websites for small clients.",
-				"Gained experience with Git for version control and hosting platforms like Netlify.",
+				"Researched analog circuit topics for academic work and wrote clear, summarised technical reports.",
+				"Collaborated with peers to present findings on analog circuit design.",
 			],
 		},
 	],
@@ -116,29 +112,23 @@ const education = {
 	icon: "/images/resume/Graduation_Cap.svg",
 	title: "My education",
 	description:
-		"Studying Electrical Engineering at the Federal University of Petroleum Resources Effurun has enriched my problem-solving skills and technical foundation, which seamlessly align with my passion for web development, enabling me to craft efficient, innovative, and user-focused digital solutions.",
+		"My engineering degree gave me a strong foundation in analysis and problem-solving, which I apply to designing reliable software.",
 	items: [
 		{
-			institution: "Tech Institute",
-			degree: "Certified Web Developer",
-			duration: "2023-2024",
+			institution: "Federal University of Petroleum Resources, Effurun",
+			degree: "BEng Electrical & Electronic Engineering (First Class Honours)",
+			duration: "Graduated 2026",
 		},
 		{
-			institution: "Code Academy",
-			degree: "Front-end Track",
-			duration: "2023-2024",
+			institution: "HNG Internship",
+			degree: "HNG12 Frontend Track",
+			duration: "2025",
 		},
 		{
-			institution: "Online Course Platform",
-			degree: "Programming Course",
-			duration: "2022-2023",
+			institution: "Frontend Mentor",
+			degree: "Frontend challenges (self-directed)",
+			duration: "2023 - 2025",
 		},
-		{
-			institution: "Online Course Platform",
-			degree: "Front-End Development Bootcamp",
-			duration: "2021-2022",
-		},
-		// Removed duplicate entry
 	],
 };
 
@@ -161,6 +151,10 @@ const skills = {
 		{
 			icon: <FaJs />,
 			name: "JavaScript",
+		},
+		{
+			icon: <SiTypescript />,
+			name: "TypeScript",
 		},
 		{
 			icon: <FaReact />,
@@ -197,6 +191,10 @@ const skills = {
 		{
 			icon: <SiPrisma />,
 			name: "Prisma",
+		},
+		{
+			icon: <SiElectron />,
+			name: "Electron",
 		},
 	],
 };
@@ -306,15 +304,10 @@ export default function Resume() {
 												key={index}
 												className="bg-[#232329] h-auto py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1">
 												<span className="text-accent">{item.duration}</span>
-												<h3 className="text-xl max-w-[260px] min-h-[60px] text-center lg:text-left">
+												<h3 className="text-xl max-w-[320px] min-h-[60px] text-center lg:text-left leading-snug">
 													{item.degree}
 												</h3>
 
-												<div className="flex items-center gap-3">
-													{/* dot */}
-													<span className="w-[6px] h-[6px] rounded-full bg-accent"></span>
-													<p className="text-white/60">{item.duration}</p>
-												</div>
 												<div className="flex items-center gap-3">
 													{/* dot */}
 													<span className="w-[6px] h-[6px] rounded-full bg-accent"></span>
@@ -365,7 +358,7 @@ export default function Resume() {
 								<p className="max-w-[500px] text-white/60 mx-auto xl:mx-0">
 									{about.description}
 								</p>
-								<ul className="grid grid-cols-1 xl:grid-old-2 gap-y-6 max-w-[620px] mx-auto xl:mx-0">
+								<ul className="grid grid-cols-1 xl:grid-cols-2 gap-y-6 max-w-[620px] mx-auto xl:mx-0">
 									{about.info.map((item, index) => (
 										<li
 											key={index}
