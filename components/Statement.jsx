@@ -33,7 +33,7 @@ export default function Statement() {
 	const words = TEXT.split(" ");
 
 	return (
-		<section className="container mx-auto py-24 xl:py-40">
+		<section className="container mx-auto px-6 xl:px-0 py-24 xl:py-40">
 			<p className="text-sm uppercase tracking-[0.3em] text-accent mb-8">
 				About me
 			</p>
