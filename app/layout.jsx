@@ -5,6 +5,9 @@ import "./globals.css";
 import Header from "@/components/Header";
 import PageTransition from "@/components/PageTransition";
 import StairTransition from "@/components/StairTransition";
+import ScrollProgress from "@/components/motion/ScrollProgress";
+import CursorGlow from "@/components/motion/CursorGlow";
+import { themeInitScript } from "@/lib/theme";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -33,8 +36,14 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved colour theme before first paint */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className={jetbrainsMono.variable} style={{ position: "relative" }}>
+        <ScrollProgress />
+        <CursorGlow />
         <Header />
         <StairTransition />
         <PageTransition>{children}</PageTransition>
