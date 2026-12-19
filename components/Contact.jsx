@@ -23,7 +23,7 @@ const info = [
 	{
 		icon: <FaEnvelope />,
 		title: "Email",
-		description: "oyasikelly28@gmail.com",
+		description: "oyasikelly2000@gmail.com",
 	},
 	{
 		icon: <FaMapMarkedAlt />,
@@ -42,6 +42,7 @@ export default function Contact() {
 	const [phoneNumber, setPhoneNumber] = useState("");
 	const [service, setService] = useState("");
 	const [message, setMessage] = useState("");
+	const [website, setWebsite] = useState(""); // honeypot, hidden from users
 	const [loading, setLoading] = useState(false);
 	const handleSelectChange = (value) => {
 		setService(() => value);
@@ -63,7 +64,7 @@ export default function Contact() {
 			alert("Please enter a valid Email address.");
 			return;
 		}
-		if (!phoneNumber.trim() || !/^\d+$/.test(phoneNumber)) {
+		if (!/^\+?[\d\s()-]{7,20}$/.test(phoneNumber.trim())) {
 			alert("Please enter a valid Phone Number.");
 			return;
 		}
@@ -76,10 +77,17 @@ export default function Contact() {
 			return;
 		}
 
-		const form = { firstname, lastname, email, phoneNumber, service, message };
+		const form = {
+			firstname,
+			lastname,
+			email,
+			phoneNumber,
+			service,
+			message,
+			website, // honeypot
+		};
 		setLoading(true);
 
-		// Submit via API
 		try {
 			const response = await fetch("/api/submit", {
 				method: "POST",
@@ -90,22 +98,25 @@ export default function Contact() {
 				body: JSON.stringify(form),
 			});
 
-			const content = await response.json();
-			console.log(content);
-			alert("Submitted Successfully! 🧑‍💻🤝");
-		} catch (e) {
-			alert("Error in submission, please try again.");
+			if (!response.ok) {
+				const content = await response.json().catch(() => ({}));
+				throw new Error(content.message || "Error in submission, please try again.");
+			}
+
+			alert("Thanks! Your message has been sent. I'll get back to you soon.");
+
+			// Reset only after a successful submission
+			setFirstname("");
+			setLastname("");
+			setEmail("");
+			setPhoneNumber("");
+			setService("");
+			setMessage("");
+		} catch (err) {
+			alert(err.message || "Error in submission, please try again.");
 		} finally {
 			setLoading(false);
 		}
-
-		// Reset form fields
-		setFirstname("");
-		setLastname("");
-		setEmail("");
-		setPhoneNumber("");
-		setService("");
-		setMessage("");
 	};
 
 	return (
@@ -126,40 +137,62 @@ export default function Contact() {
 								className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl"
 								onSubmit={handleSubmit}>
 								<h3 className="text-2xl xl:text-4xl text-accent">
-									Let's work together
+									Let&apos;s work together
 								</h3>
 								<p className="text-sm xl:text-md text-white/60 ">
-									Achieve your goals with collaborative expertise. From
-									innovative designs to effective strategies, we bring your
-									vision to life and ensure lasting success.
+									Have a project in mind or a role to fill? Tell me a little
+									about it and I&apos;ll get back to you soon.
 								</p>
 								{/* input */}
 								<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 									<Input
-										type="firstname"
+										type="text"
+										name="firstname"
+										autoComplete="given-name"
+										aria-label="First name"
 										value={firstname}
 										onChange={(e) => setFirstname(e.target.value)}
-										placeholder="Firstname"
+										placeholder="First name"
 									/>
 									<Input
-										type="lastname"
+										type="text"
+										name="lastname"
+										autoComplete="family-name"
+										aria-label="Last name"
 										value={lastname}
 										onChange={(e) => setLastname(e.target.value)}
-										placeholder="Lastname"
+										placeholder="Last name"
 									/>
 									<Input
 										type="email"
+										name="email"
+										autoComplete="email"
+										aria-label="Email address"
 										value={email}
 										onChange={(e) => setEmail(e.target.value)}
 										placeholder="Email address"
 									/>
 									<Input
-										type="phone"
+										type="tel"
+										name="phone"
+										autoComplete="tel"
+										aria-label="Phone number"
 										value={phoneNumber}
 										onChange={(e) => setPhoneNumber(e.target.value)}
 										placeholder="Phone number"
 									/>
 								</div>
+								{/* honeypot: hidden from people, bots tend to fill it */}
+								<input
+									type="text"
+									name="website"
+									tabIndex={-1}
+									autoComplete="off"
+									aria-hidden="true"
+									className="hidden"
+									value={website}
+									onChange={(e) => setWebsite(e.target.value)}
+								/>
 								{/* service */}
 								<Select
 									value={service}
@@ -191,9 +224,11 @@ export default function Contact() {
 								/>
 								{/* Button */}
 								<Button
+									type="submit"
 									size="md"
-									className="max-w-40">
-									Semd message
+									disabled={loading}
+									className="max-w-40 disabled:opacity-60">
+									{loading ? "Sending..." : "Send message"}
 								</Button>
 							</form>
 						</div>

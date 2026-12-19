@@ -37,7 +37,7 @@ I'm always learning — whether it's about Web3, performance optimization, or de
 ## 💬 Let's Connect!
 I'm open to collaboration, freelance gigs, internships, or just techy convos. Hit me up:
 
-📩 Email: `kelightdev@gmail.com`  
+📩 Email: `oyasikelly2000@gmail.com`  
 🌐 Portfolio: [oyasi-kelly.vercel.app](https://oyasi-kelly.vercel.app)  
 🐦 Twitter: [oyasi_kelly](https://x.com/kelscode101)  
 💼 LinkedIn: [oyasi_kelly](https://www.linkedin.com/in/kelly-oyasi/)

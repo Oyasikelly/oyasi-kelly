@@ -8,311 +8,189 @@ import "swiper/css";
 
 import { BsArrowUpRight, BsGithub } from "react-icons/bs";
 import {
+	Tooltip,
 	TooltipContent,
 	TooltipProvider,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-import Link from "next/link";
 import Image from "next/image";
-import { Tooltip } from "@radix-ui/react-tooltip";
 
 const projects = [
 	{
 		num: "01",
-		category: "Ecommerce",
-		title: "Boca.Ltd Tech",
+		category: "Multi-platform",
+		title: "StudMac",
 		description:
-			"Boca Ltd. is your destination for smart, portable gadgets designed to enhance productivity and modern living. Based in the UK and priced in GBP, the store features curated categories such as New Arrivals, Essentials (like grooming tools, security devices, printers, scanners, health monitors), and Gadgets (including laptop and mobile phone stands). Whether you're upgrading your workspace or looking for tech-savvy essentials, Boca Ltd. offers practical, well-designed solutions to streamline your daily routine.",
-		stack: [{ name: "Shopify" }],
-		image: "/images/work/project-1.png",
-		live: "https://shop.bocaltd.com/",
+			"A study platform for Nigerian university students: past questions, lecture notes, AI practice quizzes, an AI study planner, peer study groups and a CGPA tracker. Shipped as a web app plus Android and Windows desktop apps (Electron), now serving FUPRE students with 1,100+ study materials.",
+		stack: [
+			{ name: "Next.js" },
+			{ name: "TypeScript" },
+			{ name: "PostgreSQL" },
+			{ name: "Neon" },
+			{ name: "Tailwind CSS" },
+			{ name: "Electron" },
+		],
+		image: "/images/work/studmac.webp",
+		live: "https://studmac.com",
 		github: "",
 	},
-	// {
-	// 	num: "02",
-	// 	category: "frontend",
-	// 	title: "Fylo landing page",
-	// 	description:
-	// 		"A sleek and responsive landing page designed to highlight Fylo's features and services. Crafted for user engagement with a clean layout and seamless navigation.",
-	// 	stack: [{ name: "Html 5" }, { name: "Css 3" }],
-	// 	image: "/images/work/project-2.jpg",
-	// 	live: "",
-	// 	github: "",
-	// },
-
 	{
 		num: "02",
+		category: "Client · Nonprofit",
+		title: "KUPEXSA-USA",
+		description:
+			"Website for the Kumba Presbyterian Ex-Students Association, USA: a diaspora alumni network with 15 chapters. Covers programs, impact stories, events, fundraising campaigns, membership sign-up and donations.",
+		stack: [{ name: "Next.js" }, { name: "TypeScript" }, { name: "React" }],
+		image: "/images/work/kupexsa-usa.webp",
+		live: "https://kupexsausa.com",
+		github: "",
+	},
+	{
+		num: "03",
+		category: "Client · Nonprofit",
+		title: "Sceptic Barons",
+		description:
+			"Website for a US-based nonprofit that has served communities in Cameroon since 2018, tackling poverty, homelessness, health and education. Presents its programs, impact and ways to get involved, with donation calls to action throughout.",
+		stack: [{ name: "Next.js" }, { name: "TypeScript" }, { name: "React" }],
+		image: "/images/work/sceptic-barons.webp",
+		live: "https://sceptic-barons.vercel.app",
+		github: "",
+	},
+	{
+		num: "04",
+		category: "Client · Web & Desktop",
+		title: "Spy-West Coop",
+		description:
+			"A cooperative management system with separate member and admin portals. Members view transactions, manage loans and update their profiles; admins manage members, sync data, send invites and oversee operations. Delivered as both a web and a desktop application.",
+		stack: [
+			{ name: "Electron" },
+			{ name: "Next.js" },
+			{ name: "Node.js" },
+			{ name: "Prisma" },
+			{ name: "PostgreSQL" },
+		],
+		image: "/images/work/spywest-coop.webp",
+		live: "https://spywestcoop.com",
+		github: "",
+	},
+	{
+		num: "05",
 		category: "Fullstack",
+		title: "SunSchool Quiz",
+		description:
+			"A Christian quiz platform for Sunday school students and churches: Bible quizzes with instant feedback on correct and incorrect answers, user accounts and a try-before-you-join demo mode.",
+		stack: [
+			{ name: "Next.js" },
+			{ name: "Supabase" },
+			{ name: "Tailwind CSS" },
+			{ name: "shadcn/ui" },
+			{ name: "Framer Motion" },
+		],
+		image: "/images/work/sunschool-quiz.webp",
+		live: "https://sunschoolquiz.com",
+		github: "https://github.com/Oyasikelly/QuizMaster",
+	},
+	{
+		num: "06",
+		category: "Fullstack · AI",
+		title: "QuizMentor",
+		description:
+			"An AI-powered quiz platform for teachers and students: teachers generate and run assessments, students practise and track their progress.",
+		stack: [
+			{ name: "Next.js" },
+			{ name: "TypeScript" },
+			{ name: "OpenAI" },
+			{ name: "Supabase" },
+			{ name: "PostgreSQL" },
+			{ name: "Prisma" },
+		],
+		image: "/images/work/project-5.png",
+		live: "https://quizmentorofficial2025.vercel.app/",
+		github: "",
+	},
+	{
+		num: "07",
+		category: "Fullstack",
+		title: "Event Trybe",
+		description:
+			"An event management platform to create, manage and track events, from small workshops to large conferences.",
+		stack: [
+			{ name: "Next.js" },
+			{ name: "TypeScript" },
+			{ name: "Prisma" },
+			{ name: "PostgreSQL" },
+			{ name: "Neon" },
+		],
+		image: "/images/work/project-27.png",
+		live: "https://event-trybe.vercel.app/",
+		github: "",
+	},
+	{
+		num: "08",
+		category: "Client · Fullstack",
 		title: "Prosmith",
 		description:
-			"Prosmith connects you with top energy experts to deliver solutions that cut costs, enhance efficiency, and drive a sustainable future. We provide customized installations designed to meet your unique energy needs.",
-		stack: [
-			{ name: "Css 3" },
-			{ name: "tailwind css" },
-			{ name: "Nextjs" },
-			{ name: "nodemailer" },
-		],
+			"Website for an energy solutions company connecting customers with energy experts for custom installations, with an enquiry form that emails the team directly.",
+		stack: [{ name: "Next.js" }, { name: "Tailwind CSS" }, { name: "Nodemailer" }],
 		image: "/images/work/project-4.png",
 		live: "https://prosmith.vercel.app",
 		github: "https://github.com/Oyasikelly/PROSMITH",
 	},
 	{
-		num: "03",
-		category: "Fullstack",
-		title: "Quiz Mentor",
-		description:
-			"QuizMentor is a next-generation, AI-powered quiz platform designed to transform how teachers assess and how students learn. ",
-		stack: [
-			{ name: "Html 5" },
-			{ name: "Css 3" },
-			{ name: "Typescript" },
-			{ name: "Next.js" },
-			{ name: "Supabase" },
-			{ name: "Shadcn" },
-			{ name: "Tailwind CSS" },
-			{ name: "OpenAI" },
-			{ name: "PostgreSQL" },
-			{ name: "Prisma" },
-			{ name: "Vercel" },
-		],
-		image: "/images/work/project-5.png",
-		live: "https://quizmentorofficial2025.vercel.app/",
-		github: "https://github.com/Oyasikelly/QuizMentor",
-	},
-	{
-		num: "04",
-		category: "Fullstack",
-		title: "Event Trybe",
-		description:
-			"The Modern Event Management Platform Create, manage, and track events effortlessly. From intimate workshops to large conferences, EventTrybe makes event organization seamless with powerful features and beautiful design.",
-		stack: [
-			{ name: "PostgreSQL" },
-			{ name: "Css 3" },
-			{ name: "Typescript" },
-			{ name: "Next.js" },
-			{ name: "Prisma" },
-			{ name: "Neon database" },
-			{ name: "Vercel" },
-		],
-		image: "/images/work/project-27.png",
-		live: "https://event-trybe.vercel.app/",
-		github: "https://github.com/Oyasikelly/event-trybe",
-	},
-	{
-		num: "05",
-		category: "frontend",
-		title: "To Do List",
-		description:
-			"An organized and user-friendly app designed to help you manage tasks efficiently. Features a clean interface for adding, tracking, and completing tasks with ease.",
-		stack: [{ name: "Html 5" }, { name: "Css 3" }, { name: "Javascript" }],
-		image: "/images/work/project-12.png",
-		live: "https://imaginative-tartufo-d107bb.netlify.app/",
-		github: "https://github.com/Oyasikelly/To-Do-List",
-	},
-	{
-		num: "06",
-		category: "frontend",
-		title: "Pig Game",
-		description:
-			"A fun and interactive dice game where players race to reach the target score. Designed with a simple, engaging interface for hours of entertainment.",
-		stack: [{ name: "Html 5" }, { name: "Css 3" }, { name: "Javascript" }],
-		image: "/images/work/project-8.png",
-		live: "https://regal-sherbet-3f21c2.netlify.app/",
-		github: "https://github.com/Oyasikelly/Pig-Game",
-	},
-	{
-		num: "07",
-		category: "Fullstack",
-		title: "StudMac.",
-		description:
-			"StudMac is an online platform dedicated to providing students with access to a wide range of academic resources, including textbooks, study guides, and past exam papers. The platform aims to enhance the learning experience by offering affordable and easily accessible materials to support students in their academic journey.",
-		stack: [
-			{ name: "Css 3" },
-			{ name: "Tailwind Css" },
-			{ name: "JavaScript" },
-			{ name: "posgres sql" },
-			{ name: "Neon database" },
-			{ name: "Typescript" },
-			{ name: "Next.js" },
-		],
-		image: "/images/work/project-26.png",
-		live: "https://studmac.vercel.app",
-		github: "https://github.com/Oyasikelly/StudMac",
-	},
-	{
-		num: "08",
-		category: "frontend",
-		title: "Country Geo",
-		description:
-			" An interactive web app that allows users to explore country information and geographical details. Designed with an intuitive interface for easy navigation and learning about the world.",
-		stack: [
-			{ name: "Html 5" },
-			{ name: "Css 3" },
-			{ name: "Next.js" },
-			{ name: "Twailwind Css" },
-			{ name: "Daisy Ui" },
-		],
-		image: "/images/work/project-14.png",
-		live: "https://countrygeo.netlify.app/",
-		github: "https://github.com/Oyasikelly/geo-country",
-	},
-	{
 		num: "09",
-		category: "frontend",
-		title: "URL Shorter",
+		category: "Client · Ecommerce",
+		title: "Boca Ltd",
 		description:
-			"A simple and efficient tool for shortening long URLs into concise, shareable links. Designed for easy use, providing quick access and improved link management.",
-		stack: [
-			{ name: "Html 5" },
-			{ name: "Css 3" },
-			{ name: "Next.js" },
-			{ name: "Twailwind Css" },
-			{ name: "Daisy Ui" },
-		],
-		image: "/images/work/project-15.png",
-		live: "https://short-link-gb1r.vercel.app/",
-		github: "https://github.com/Oyasikelly/short-link",
+			"A UK online store for portable gadgets and workspace essentials, priced in GBP, with curated categories such as New Arrivals, Essentials and Gadgets.",
+		stack: [{ name: "Shopify" }],
+		image: "/images/work/project-1.png",
+		live: "https://www.bocaltd.com",
+		github: "",
 	},
 	{
 		num: "10",
-		category: "frontend",
-		title: "IP Address Tracker",
-		description:
-			"A tool that allows users to track and locate IP addresses with ease. Featuring a clean and intuitive interface, it provides accurate geographical information for each IP.",
-		stack: [
-			{ name: "Html 5" },
-			{ name: "Css 3" },
-			{ name: "Next.js" },
-			{ name: "Twailwind Css" },
-			{ name: "Daisy Ui" },
-		],
-		image: "/images/work/project-16.png",
-		live: "https://ip-address-tracker-spyr.vercel.app/",
-		github: "https://github.com/Oyasikelly/ip-address-tracker",
-	},
-	{
-		num: "11",
-		category: "frontend",
-		title: "Smoothies",
-		description:
-			"A web app where users can explore and create smoothie recipes. It offers a variety of smoothies with customizable options, allowing users to select ingredients based on preferences and dietary needs.",
-		stack: [
-			{ name: "Html 5" },
-			{ name: "Css 3" },
-			{ name: "Vite" },
-			{ name: "Supabase" },
-		],
-		image: "/images/work/project-17.png",
-		live: "https://smoothies-database.vercel.app/",
-		github: "https://github.com/Oyasikelly/smoothies-database",
-	},
-	{
-		num: "12",
-		category: "frontend & Backend",
-		title: "Quiz Master",
-		description:
-			"A sleek and interactive quiz app built with Next.js, Tailwind CSS, and Framer Motion. Enjoy engaging animations, instant feedback, and a user-friendly design for fun and learning on the go.",
-		stack: [
-			{ name: "Html 5" },
-			{ name: "Shadcn" },
-			{ name: "Tailwind css" },
-			{ name: "Next.js" },
-			{ name: "Supabase" },
-			{ name: "framer-motion" },
-		],
-		image: "/images/work/project-18.png",
-		live: "https://quizmasterrccg.vercel.app",
-		github: "https://github.com/Oyasikelly/QuizMaster",
-	},
-	{
-		num: "13",
-		category: "frontend",
-		title: "Color Game",
-		description:
-			"The Color Guessing Game is a fun and interactive game where players try to guess the correct color from a randomly shuffled set. The game features multiple color sets, a scoring system, and limited attempts per round. It uses React, Tailwind CSS, and Framer Motion for smooth animations and an engaging UI. Players can track their high scores and challenge themselves to improve their guessing skills. 🚀🎮",
-		stack: [
-			{ name: "Html 5" },
-			{ name: "Tailwind css" },
-			{ name: "React + Vite" },
-			{ name: "framer-motion" },
-		],
-		image: "/images/work/project-19.png",
-		live: "https://color-game-hng.vercel.app",
-		github: "https://github.com/Oyasikelly/color-game",
-	},
-	{
-		num: "14",
-		category: "frontend",
-		title: "Kelsbot",
-		description:
-			"KelsBot is a friendly and responsive chatbot. Designed to provide quick replies and simulate basic conversations, KelsBot offers a clean, intuitive interface using Tailwind CSS. Whether you're greeting it or asking for help, KelsBot is ready to assist with a touch of personality and simplicity.",
-		stack: [{ name: "Html 5" }, { name: "Css" }, { name: "Javascript" }],
-		image: "/images/work/project-20.png",
-		live: "https://chat-bot1-sigma.vercel.app",
-		github: "https://github.com/Oyasikelly/ChatBot1",
-	},
-	{
-		num: "15",
-		category: "Fullstack",
+		category: "Client · Fullstack",
 		title: "Boost Business Hub",
 		description:
-			"Boost Business Hub is a Nigerian tech education and consulting company that provides hands-on training, mentorship, and corporate upskilling programs to bridge the digital skills gap and empower future tech leaders.",
-		stack: [
-			{ name: "Html 5" },
-			{ name: "Tailwind Css" },
-			{ name: "Javascript" },
-			{ name: "Next,js" },
-			{ name: "supabase" },
-		],
+			"Website for a Nigerian tech education and consulting company offering hands-on training, mentorship and corporate upskilling programmes.",
+		stack: [{ name: "Next.js" }, { name: "Tailwind CSS" }, { name: "Supabase" }],
 		image: "/images/work/project-21.png",
 		live: "https://boost-business-hub.vercel.app",
 		github: "https://github.com/Oyasikelly/Boost-Business-Hub",
 	},
 	{
-		num: "16",
-		category: "Fullstack",
+		num: "11",
+		category: "Own business",
 		title: "KelightElectrical",
 		description:
-			"KelightElectrical is an electrical servicing company that provides reliable solutions in electrical installations, maintenance, and repairs. We are dedicated to delivering safe, efficient, and innovative electrical services for homes, businesses, and industries.",
-		stack: [
-			{ name: "Html 5" },
-			{ name: "Css 3" },
-			{ name: "Javascript" },
-			{ name: "Next.js" },
-			{ name: "Tailwind CSS" },
-			{ name: "Supabase" },
-		],
+			"Website for KelightElectrical, my own electrical services business, covering installations, maintenance and repairs for homes, businesses and industry.",
+		stack: [{ name: "Next.js" }, { name: "TypeScript" }, { name: "Tailwind CSS" }, { name: "Supabase" }],
 		image: "/images/work/project-25.png",
-		live: "https://kelightElectrical.vercel.app",
+		live: "https://kelightelectrical.vercel.app",
 		github: "https://github.com/Oyasikelly/kelightelectrical",
 	},
 	{
-		num: "17",
-		category: "Frontend",
-		title: "Rock, Paper, Scissors",
-		description:
-			"Rock, Paper, Scissors is a classic game where players choose between three options: rock, paper, or scissors. The game is designed with a sleek interface using Tailwind CSS and React, providing an engaging user experience. Players can easily select their choice and see the outcome of each round in real-time.",
-		stack: [
-			{ name: "Html 5" },
-			{ name: "Tailwind Css" },
-			{ name: "Javascript" },
-			{ name: "Next,js" },
-		],
-		image: "/images/work/project-22.png",
-		live: "https://rock-paper-scissors-master-47ot.vercel.app",
-		github: "https://github.com/Oyasikelly/rock-paper-scissors-master",
-	},
-	{
-		num: "18",
-		category: "FullStack",
+		num: "12",
+		category: "Fullstack",
 		title: "ApplyForU",
 		description:
-			"ApplyForU is a comprehensive job application platform designed to streamline the job search process. It allows users to create profiles, upload resumes, and apply for jobs with ease. The platform features a user-friendly interface built with Next.js and Tailwind CSS, ensuring a smooth experience for job seekers.",
-		stack: [{ name: "Html 5" }, { name: "Tailwind Css" }, { name: "Next,js" }],
+			"A job application platform where users create profiles, upload resumes and apply for jobs from one place.",
+		stack: [{ name: "Next.js" }, { name: "TypeScript" }, { name: "Tailwind CSS" }],
 		image: "/images/work/project-23.png",
 		live: "https://applyforu.vercel.app",
 		github: "https://github.com/Oyasikelly/applyForU",
+	},
+	{
+		num: "13",
+		category: "Frontend · APIs",
+		title: "IP Address Tracker",
+		description:
+			"Look up an IP address and see its geographical details on an interactive map.",
+		stack: [{ name: "Next.js" }, { name: "Tailwind CSS" }, { name: "REST APIs" }],
+		image: "/images/work/project-16.png",
+		live: "https://ip-address-tracker-spyr.vercel.app/",
+		github: "https://github.com/Oyasikelly/ip-address-tracker",
 	},
 ];
 
@@ -348,7 +226,7 @@ export default function Works() {
 							<h2 className="text-[32px] xl:text-[42px] font-bold leading-none text-white group-hover:text-accent transition-all duration-500 capitalize">
 								{project.category} project
 							</h2>
-							<h3 className="text-[25px] text-[30px] font-bold leading-none text-accent group-hover:text-accent transition-all duration-500 capitalize">
+							<h3 className="text-[25px] xl:text-[30px] font-bold leading-none text-accent group-hover:text-accent transition-all duration-500 capitalize">
 								{project.title}
 							</h3>
 							<p className="text-white/60 ">{project.description}</p>
@@ -369,31 +247,43 @@ export default function Works() {
 							{/* buttons */}
 							<div className="flex items-center gap-4">
 								{/* Live project button */}
-								<Link href={project.live}>
-									<TooltipProvider delayDuration={100}>
+								<TooltipProvider delayDuration={100}>
+									{project.live && (
 										<Tooltip>
-											<TooltipTrigger className="w-[50px] h-[50px] xl:w-[70px] xl:h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
-												<BsArrowUpRight className="text-white text-2xl xl:text-3xl group-hover:text-accent" />
+											<TooltipTrigger asChild>
+												<a
+													href={project.live}
+													target="_blank"
+													rel="noopener noreferrer"
+													aria-label={`Open ${project.title} live site`}
+													className="w-[50px] h-[50px] xl:w-[70px] xl:h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
+													<BsArrowUpRight className="text-white text-2xl xl:text-3xl group-hover:text-accent" />
+												</a>
 											</TooltipTrigger>
 											<TooltipContent>
 												<p>Live project</p>
 											</TooltipContent>
 										</Tooltip>
-									</TooltipProvider>
-								</Link>
-								{/* GitHub project button */}
-								<Link href={project.github}>
-									<TooltipProvider delayDuration={100}>
+									)}
+									{/* GitHub project button (hidden for private/client repos) */}
+									{project.github && (
 										<Tooltip>
-											<TooltipTrigger className="w-[50px] xl:w-[70px] h-[50px] xl:h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
-												<BsGithub className="text-white text-3xl group-hover:text-accent" />
+											<TooltipTrigger asChild>
+												<a
+													href={project.github}
+													target="_blank"
+													rel="noopener noreferrer"
+													aria-label={`View ${project.title} source on GitHub`}
+													className="w-[50px] xl:w-[70px] h-[50px] xl:h-[70px] rounded-full bg-white/5 flex justify-center items-center group">
+													<BsGithub className="text-white text-3xl group-hover:text-accent" />
+												</a>
 											</TooltipTrigger>
 											<TooltipContent>
 												<p>GitHub project</p>
 											</TooltipContent>
 										</Tooltip>
-									</TooltipProvider>
-								</Link>
+									)}
+								</TooltipProvider>
 							</div>
 						</div>
 					</div>
@@ -401,7 +291,7 @@ export default function Works() {
 						<Swiper
 							spaceBetween={30}
 							slidesPerView={1}
-							className="xl:h-520px mb-12"
+							className="xl:h-[520px] mb-12"
 							onSlideChange={handleSlideChange}>
 							{projects.map((project, index) => (
 								<SwiperSlide
@@ -413,9 +303,9 @@ export default function Works() {
 											<Image
 												src={project.image}
 												fill
-												sizes="auto"
+												sizes="(min-width: 1200px) 600px, 100vw"
 												className="object-contain"
-												alt=""
+												alt={`Screenshot of ${project.title}`}
 											/>
 										</div>
 									</div>
