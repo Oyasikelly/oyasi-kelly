@@ -37,7 +37,7 @@ function StackCard({ project, index, total, progress }) {
 						alt={`Screenshot of ${project.title}`}
 						fill
 						sizes="(min-width: 768px) 55vw, 100vw"
-						className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+						className="object-cover object-left-top md:object-top transition-transform duration-700 group-hover:scale-105"
 					/>
 				</div>
 
@@ -95,7 +95,7 @@ export default function FeaturedWork() {
 	});
 
 	return (
-		<section aria-label="Featured work" className="container mx-auto py-16 xl:py-24">
+		<section aria-label="Featured work" className="container mx-auto px-6 xl:px-0 py-16 xl:py-24">
 			<Reveal>
 				<p className="text-sm uppercase tracking-[0.3em] text-accent mb-3">
 					Selected work
